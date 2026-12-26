@@ -1,0 +1,16 @@
+# Local-only read-only upstream clone (never commit)
+/third_party/
+
+# Lean build artifacts
+lean/.lake/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

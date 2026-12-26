@@ -1,0 +1,15 @@
+{
+  "bug_id": "H1",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-133276",
+  "ghsa_id": "GHSA-r49w-vh47-r4hf",
+  "fix_commit": "b26913fe6bbdefb6a75b00f6cb64fc7c059aba48",
+  "target_files": [
+    "pydantic/v1/dataclasses.py"
+  ],
+  "patch": "patches/H1_revert.diff",
+  "patch_sha256": "546fcd580274835c1e06ee560f06be61b345e3a293d4ffcf5ae5dc7a4d926192",
+  "witness_token": "WITNESS_H1_V1_DATACLASS_PYDANTIC_ATTR_OVERWRITE",
+  "lean_disproof_theorem": "PydanticCodeCert.BugInjection.Historical.H1.buggy_not_safe",
+  "description": "V1 dataclass Extra.allow rejects reserved __pydantic* kwargs (PR #14103)."
+}

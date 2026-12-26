@@ -1,0 +1,23 @@
+{
+  "schema_version": "pydantic-citation-audit-summary-v1",
+  "ok": true,
+  "passed": true,
+  "manuscript": "docs/REPORT.md",
+  "total_references": 6,
+  "verified_references": 6,
+  "correct_count": 6,
+  "fabricated_references": 0,
+  "unresolved_count": 0,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "sources_breakdown": {
+    "openalex": 4,
+    "web_search": 2
+  },
+  "claim_entailment": {
+    "claims_checked": 28,
+    "supported": 2,
+    "inconclusive": 0,
+    "no_fulltext": 26
+  }
+}

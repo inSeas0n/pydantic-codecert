@@ -1,0 +1,126 @@
+name: PydanticCodeCert Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  HIPPO_TELEMETRY: "0"
+  CONNECTOME_DISABLE_LEDGER: "1"
+  ELAN_NO_UPDATE: "1"
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  hygiene-lean-and-python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify LF line endings, zero BOM, and SHA256SUMS.txt integrity
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess, sys
+          files = subprocess.check_output(["git", "ls-files"]).decode("utf-8").splitlines()
+          bad_crlf, bad_bom = [], []
+          for rel in files:
+              raw = open(rel, "rb").read()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  bad_bom.append(rel)
+              if b"\r\n" in raw:
+                  bad_crlf.append(rel)
+          if bad_bom or bad_crlf:
+              print("BOM:", bad_bom, "CRLF:", bad_crlf)
+              sys.exit(1)
+          print(f"LF/no-BOM verified across {len(files)} tracked files.")
+          PY
+          if [ -f SHA256SUMS.txt ]; then
+            sha256sum -c SHA256SUMS.txt
+          fi
+
+      - name: Setup Python and runtime dependencies (pinned pydantic-core==2.50.5, 0 pydantic wheel)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install runtime and verification dependencies
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pydantic-core==2.50.5 typing-extensions>=4.16.0 annotated-types>=0.6.0 typing-inspection>=0.4.4 z3-solver pytest ruff ty
+
+      - name: Shallow-clone pinned pydantic/pydantic v2.14.4 (read-only)
+        run: |
+          set -euo pipefail
+          mkdir -p third_party
+          git clone --depth 1 --branch v2.14.4 https://github.com/pydantic/pydantic.git third_party/pydantic
+          sha="$(git -C third_party/pydantic rev-parse HEAD)"
+          if [ "$sha" != "1642a816171707dd8c58da6fff8061a59348402c" ]; then
+            echo "Unexpected pydantic HEAD: $sha"
+            exit 1
+          fi
+
+      - name: Install elan and Lean 4.37.0
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Pure-Init Lean 4.37.0 tower, VerifyAxioms, Challenge, EmitGoldenVectors & 10/10 neg/ rejections
+        run: |
+          set -euo pipefail
+          cd lean
+          lake build PydanticCodeCert VerifyAxioms Challenge EmitGoldenVectors
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean --stdout | diff -u ../artifacts/golden_vectors.json -
+          for f in neg/neg_*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f"; then
+              echo "Negative control $f unexpectedly passed!"
+              exit 1
+            fi
+          done
+
+      - name: Run Z3 pre-lock, 160/160 live parity, 10/10 clean & TempDir revert witnesses, Dual-TCB, verify_all, ruff, ty & pytest
+        run: |
+          set -euo pipefail
+          python3 -B scripts/z3_prelock.py
+          python3 -B python/verify_parity.py --strict
+          python3 -B python/run_witness.py --case ALL
+          python3 -B scripts/run_py_witness.py --self-test
+          python3 - <<'PY'
+          import json, shutil, subprocess, sys, tempfile
+          from pathlib import Path
+
+          repo = Path.cwd()
+          spec = json.loads((repo / "artifacts" / "cve_reintro_spec.json").read_text(encoding="utf-8"))
+          for case in spec["cases"]:
+              with tempfile.TemporaryDirectory() as td:
+                  tmp_pyd = Path(td) / "pydantic"
+                  shutil.copytree(repo / "third_party" / "pydantic", tmp_pyd, ignore=shutil.ignore_patterns(".git", "docs", "tests"))
+                  subprocess.run(
+                      ["git", "-C", str(tmp_pyd), "apply", "--ignore-whitespace", str(repo / case["patch"])],
+                      check=True,
+                  )
+                  p = subprocess.run(
+                      [sys.executable, "-B", str(repo / "scripts" / "run_py_witness.py"), "--case", case["case_id"], "--pydantic-root", str(tmp_pyd)],
+                      cwd=str(repo),
+                      capture_output=True,
+                      text=True,
+                      check=False,
+                  )
+                  tok = case["expected_tokens"][0]
+                  if p.returncode != 1 or tok not in p.stdout:
+                      print(f"CI revert witness failed for {case['case_id']}: rc={p.returncode}\n{p.stdout}\n{p.stderr}", file=sys.stderr)
+                      sys.exit(1)
+          print("CI TempDir 10/10 revert witnesses: PASS")
+          PY
+          python3 -B scripts/trust_audit.py boundary --repo . --self-test --pretty
+          python3 -B scripts/verify_all.py --strict --skip-lean-build --pretty
+          ruff check --no-cache python/ scripts/ tests/
+          ty check
+          python3 -m pytest tests/ -v -p no:cacheprovider

@@ -1,0 +1,30 @@
+{
+  "schema_version": "pydantic-live-audit-v1",
+  "ok": true,
+  "passed": true,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "auto_embargo_latched": false,
+  "unpatched_defects_found": 0,
+  "ghsa_patched_verified": true,
+  "upstream_repo": "https://github.com/pydantic/pydantic",
+  "upstream_tag": "v2.14.4",
+  "upstream_commit": "1642a816171707dd8c58da6fff8061a59348402c",
+  "pydantic_core_version": "2.50.5",
+  "pydantic_v1_synced_version": "1.10.27",
+  "checks_total": 12,
+  "checks_passed": 12,
+  "audited_surfaces": [
+    "CVE-2026-133426 / GHSA-gj4f-r7mf-jjxh (Fraction MAX_FRACTION_EXPONENT = 4300)",
+    "CVE-2026-133276 / GHSA-r49w-vh47-r4hf (V1 dataclass __pydantic* attr guard)",
+    "CVE-2026-133422 / GHSA-49g6-96jj-f7r9 (V1 ConstrainedList scalar unique_items O(n))",
+    "CVE-2026-133421 / GHSA-jfv7-ghgv-gx4x (V1 iso8601_duration_re strict dot-only)",
+    "CVE-2021-29510 / GHSA-5jqp-qgf6-3pvh (V1 from_unix_seconds MAX_NUMBER clamp)",
+    "CVE-2026-133429 / GHSA-qpmf-fgh3-ff25 (JSON/Python model extra key parity)",
+    "CVE-2026-133428 / GHSA-955g-x97g-8mcp (MultiHostUrl single-pass prefix validation)",
+    "CVE-2026-133424 / GHSA-3r8g-cqwr-jr29 (Aliased TypedDict/dataclass extra isolation)",
+    "PR #14135 (Non-string extra keys rejected under allow/forbid)",
+    "PR #14160 (Linear-time per-index include/exclude sequence serialization)",
+    "PR #13972 & PR #13850 & PR #13897 & PR #13967 (Decimal whole digits, ByteSize overflow, NameEmail CRLF, TypedDict closed MRO)",
+    "Defensive live-edge boundary probes across Fraction, TypedDict, V1 dataclass, MultiHostUrl, SeqModel (0 anomalies)"
+  ]
+}

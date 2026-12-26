@@ -1,0 +1,11 @@
+--- a/pydantic/_internal/_generate_schema.py
++++ b/pydantic/_internal/_generate_schema.py
+@@ -366,7 +366,7 @@
+     so the first class in the (virtual) MRO explicitly specifying one of them is used.
+     `extra_items=Never` is normalized to `closed=True`, and the `ReadOnly` qualifier is stripped.
+     """
+-    for base in mro(typed_dict_cls):
++    for base in (typed_dict_cls,):
+         # `__closed__` is `None` when not specified:
+         closed = base.__dict__.get('__closed__')
+         extra_items = base.__dict__.get('__extra_items__', typing_extensions.NoExtraItems)

@@ -1,0 +1,15 @@
+{
+  "bug_id": "H6",
+  "category": "historical_cve",
+  "advisory_id": "PR-13850-BYTESIZE-OVERFLOW",
+  "ghsa_id": null,
+  "fix_commit": "0384c970e37a59b344e75161eb106ea9996378ba",
+  "target_files": [
+    "pydantic/types.py"
+  ],
+  "patch": "patches/H6_revert.diff",
+  "patch_sha256": "1380fdba0d01bafe4ac1f017152e7aac2700cceb61e4af823f93e01b0232b547",
+  "witness_token": "WITNESS_H6_BYTESIZE_OVERFLOW_CRASH",
+  "lean_disproof_theorem": "PydanticCodeCert.BugInjection.Historical.H6.buggy_not_safe",
+  "description": "ByteSize._validate converts float-scaling OverflowError into structured byte_size error (PR #13850)."
+}

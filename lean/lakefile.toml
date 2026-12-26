@@ -1,0 +1,24 @@
+name = "PydanticCodeCert"
+version = "1.0.0"
+defaultTargets = ["PydanticCodeCert"]
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true"]
+
+[[lean_lib]]
+name = "Vendor"
+roots = ["Vendor.ConstellationCoreSingle"]
+
+[[lean_lib]]
+name = "PydanticCodeCert"
+roots = ["PydanticCodeCert"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "VerifyAxioms"
+roots = ["VerifyAxioms"]
+
+[[lean_lib]]
+name = "EmitGoldenVectors"
+roots = ["EmitGoldenVectors"]

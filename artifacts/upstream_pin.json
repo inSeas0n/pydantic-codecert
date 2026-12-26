@@ -1,0 +1,113 @@
+{
+  "schema_version": "upstream-pin-v1",
+  "upstream_repo": "https://github.com/pydantic/pydantic",
+  "upstream_tag": "v2.14.4",
+  "upstream_commit": "1642a816171707dd8c58da6fff8061a59348402c",
+  "pydantic_core_version": "2.50.5",
+  "pydantic_v1_synced_version": "1.10.27",
+  "license": "MIT",
+  "normalization": "lf_canonical_utf8",
+  "file_count": 20,
+  "files": {
+    "pydantic/version.py": {
+      "sha256": "a0975943cf71ff66fb1bc89f81d040f036463b794de19d14fe7e3bb1eed09c07",
+      "bytes": 3985,
+      "lines": 113
+    },
+    "pydantic/v1/version.py": {
+      "sha256": "e7564f342ec572c6c019197ea76fef6c9d3e6ca52d8edc1cea188aac1a06e190",
+      "bytes": 1039,
+      "lines": 38
+    },
+    "pydantic/v1/dataclasses.py": {
+      "sha256": "d127e4f933709b6d52aa21a1869cecd43b176a385d58ce848796624aee1b8c80",
+      "bytes": 18358,
+      "lines": 503
+    },
+    "pydantic/v1/types.py": {
+      "sha256": "45f275f5c345872f952acda5cc8225f7f747627f1595a6dded592d3afa106b02",
+      "bytes": 35793,
+      "lines": 1213
+    },
+    "pydantic/v1/datetime_parse.py": {
+      "sha256": "7b1ce1f94974216478170455a6f1396a84d0ebd0cae91faf342b546a4a30071b",
+      "bytes": 7728,
+      "lines": 248
+    },
+    "pydantic/_internal/_validators.py": {
+      "sha256": "f98f5abb8473a20d0274c11e387b3bedcf7df0c4ef81a1167d1360c432f67389",
+      "bytes": 20987,
+      "lines": 541
+    },
+    "pydantic/_internal/_known_annotated_metadata.py": {
+      "sha256": "d005ff3dca24d7bdd67ee29b5632a33e4e1ee4e5ea8f7b78c466dc984a444293",
+      "bytes": 17480,
+      "lines": 412
+    },
+    "pydantic/_internal/_generate_schema.py": {
+      "sha256": "9d48aa7744d224bbb90f42cf44284ea51dd1c5a0f1be5666f4ec40e935ac58eb",
+      "bytes": 144949,
+      "lines": 3053
+    },
+    "pydantic/_internal/_signature.py": {
+      "sha256": "a893ddcd51cb6287c592cbef14f390c9cb92c50aa4ffd1c383aadf5f13044a1f",
+      "bytes": 7216,
+      "lines": 193
+    },
+    "pydantic/types.py": {
+      "sha256": "e4814eeef3981f268f7f8544d9b462f5a51d1f5098f8d8000e3a580dfc085904",
+      "bytes": 110280,
+      "lines": 3405
+    },
+    "pydantic/networks.py": {
+      "sha256": "6085ec09a594a84ec533000ee6e8d85c294c2f123728fe9ed8c755c273f95f8b",
+      "bytes": 44516,
+      "lines": 1417
+    },
+    "pydantic/json_schema.py": {
+      "sha256": "d67b1a71989f36613712518c08be19bb3420118f759990642ae2b6442180e703",
+      "bytes": 144437,
+      "lines": 3283
+    },
+    "pydantic/main.py": {
+      "sha256": "a18a2ea6fe02abd1035dd56b35006fd29b0c90227f71d77e45fa0e52aed5aee7",
+      "bytes": 91726,
+      "lines": 1947
+    },
+    "pydantic/dataclasses.py": {
+      "sha256": "e5165ec1265f74ba2f029cbee956d1c4eb29529eec47f8b4a348f9846da22cd1",
+      "bytes": 18422,
+      "lines": 385
+    },
+    "pydantic-core/src/validators/fraction.rs": {
+      "sha256": "58543d9544ad3f243833739159ea02d7e054f2e908fe925f2449981e85755be9",
+      "bytes": 7478,
+      "lines": 225
+    },
+    "pydantic-core/src/validators/model_fields.rs": {
+      "sha256": "3124299a006a1a98001a628ffc36d73bc9854dabc2a5829a9a31dfc17ee059d4",
+      "bytes": 32368,
+      "lines": 769
+    },
+    "pydantic-core/src/validators/dataclass.rs": {
+      "sha256": "1077d6b43f14162aec53cc3d7e2de874ca05b8c76b66f7fec11eb87411927eef",
+      "bytes": 28665,
+      "lines": 689
+    },
+    "pydantic-core/src/validators/typed_dict.rs": {
+      "sha256": "319fe01c3e721160ae636aa84177a02e6488d98fa8f760e524b8b9c68f4659b7",
+      "bytes": 17567,
+      "lines": 402
+    },
+    "pydantic-core/src/url.rs": {
+      "sha256": "5cce104880f3b8243448e1cbff2aba0a37d31255f82d5f7d2cd10a2b8cdae3e0",
+      "bytes": 24847,
+      "lines": 737
+    },
+    "pydantic-core/src/serializers/filter.rs": {
+      "sha256": "8385a4e27db39f222c15c2bf6e48c7fc3bc3754cf1a6245a8f6a656e9ad935bf",
+      "bytes": 17324,
+      "lines": 461
+    }
+  }
+}

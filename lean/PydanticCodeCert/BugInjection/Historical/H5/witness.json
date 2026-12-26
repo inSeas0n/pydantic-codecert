@@ -1,0 +1,16 @@
+{
+  "bug_id": "H5",
+  "category": "historical_cve",
+  "advisory_id": "PR-13972-DECIMAL-WHOLE-DIGITS",
+  "ghsa_id": null,
+  "fix_commit": "0b1dcd0efefbbf4a472779f5d6e0e2006e64a3fe",
+  "target_files": [
+    "pydantic/_internal/_known_annotated_metadata.py",
+    "pydantic/_internal/_validators.py"
+  ],
+  "patch": "patches/H5_revert.diff",
+  "patch_sha256": "316eecd7b7415ed0f7546575ec6f3a16112d39883d00b9450e1c958f17d1edb0",
+  "witness_token": "WITNESS_H5_DECIMAL_WHOLE_DIGITS_BYPASS",
+  "lean_disproof_theorem": "PydanticCodeCert.BugInjection.Historical.H5.buggy_not_safe",
+  "description": "Python decimal_places_validator enforces max_whole_digits = max(max_digits - decimal_places, 0) (PR #13972)."
+}

@@ -1,0 +1,179 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": "pydantic-codecert",
+  "total_cases": 10,
+  "passed_cases": 10,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H1",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H1_V1_DATACLASS_PYDANTIC_ATTR_OVERWRITE",
+        "WITNESS_H1_V1_DATACLASS_PYDANTIC_ATTR_OVERWRITE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H1_V1_DATACLASS_PYDANTIC_ATTR_OVERWRITE', 'WITNESS_H1_V1_DATACLASS_PYDANTIC_ATTR_OVERWRITE']",
+      "stdout_tail": "WITNESS_H1_V1_DATACLASS_PYDANTIC_ATTR_OVERWRITE (1 clause(s) violated from pydantic): clause2:__pydantic_validate_values___hijacked_validation_bypass",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H2",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H2_UNIQUE_ITEMS_QUADRATIC_REGRESSION",
+        "WITNESS_H2_UNIQUE_ITEMS_QUADRATIC_REGRESSION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H2_UNIQUE_ITEMS_QUADRATIC_REGRESSION', 'WITNESS_H2_UNIQUE_ITEMS_QUADRATIC_REGRESSION']",
+      "stdout_tail": "WITNESS_H2_UNIQUE_ITEMS_QUADRATIC_REGRESSION (1 clause(s) violated from pydantic): clause2:quadratic_slice_regression_count=256",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H3",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H3_ISO8601_DURATION_NON_DOT_SEPARATOR",
+        "WITNESS_H3_ISO8601_DURATION_NON_DOT_SEPARATOR"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H3_ISO8601_DURATION_NON_DOT_SEPARATOR', 'WITNESS_H3_ISO8601_DURATION_NON_DOT_SEPARATOR']",
+      "stdout_tail": "(6 clause(s) violated from pydantic): clause2:non_dot_regex_matched=PT1,5S; clause3:unhandled_float_ValueError=PT1,5S:could not convert string to float: '1,5'; clause2:non_dot_regex_matched=P1a2D; clause3:unhandled_float_ValueError=P1a2D:could not convert string to float: '1a2'; clause2:non_dot_regex_matched=PT1x2M; clause3:unhandled_float_ValueError=PT1x2M:could not convert string to float: '1x2'",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H4",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H4_UNIX_TIMESTAMP_CLAMP_BYPASS",
+        "WITNESS_H4_UNIX_TIMESTAMP_CLAMP_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H4_UNIX_TIMESTAMP_CLAMP_BYPASS', 'WITNESS_H4_UNIX_TIMESTAMP_CLAMP_BYPASS']",
+      "stdout_tail": "WITNESS_H4_UNIX_TIMESTAMP_CLAMP_BYPASS (2 clause(s) violated from pydantic): clause1:oversized_not_clamped_to_max=2286-11-20T17:46:40+00:00; clause2:neg_oversized_not_clamped_to_min=1653-02-10T06:13:20+00:00",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H5",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H5_DECIMAL_WHOLE_DIGITS_BYPASS",
+        "WITNESS_H5_DECIMAL_WHOLE_DIGITS_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H5_DECIMAL_WHOLE_DIGITS_BYPASS', 'WITNESS_H5_DECIMAL_WHOLE_DIGITS_BYPASS']",
+      "stdout_tail": "WITNESS_H5_DECIMAL_WHOLE_DIGITS_BYPASS (1 clause(s) violated from pydantic): clause2:decimal_whole_digits_1234_5_bypassed",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H6",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H6_BYTESIZE_OVERFLOW_CRASH",
+        "WITNESS_H6_BYTESIZE_OVERFLOW_CRASH"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H6_BYTESIZE_OVERFLOW_CRASH', 'WITNESS_H6_BYTESIZE_OVERFLOW_CRASH']",
+      "stdout_tail": "WITNESS_H6_BYTESIZE_OVERFLOW_CRASH (1 clause(s) violated from pydantic): clause2:unhandled_OverflowError_leaked",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H7",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H7_NAMEEMAIL_CRLF_INJECTION",
+        "WITNESS_H7_NAMEEMAIL_CRLF_INJECTION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H7_NAMEEMAIL_CRLF_INJECTION', 'WITNESS_H7_NAMEEMAIL_CRLF_INJECTION']",
+      "stdout_tail": "WITNESS_H7_NAMEEMAIL_CRLF_INJECTION (2 clause(s) violated from pydantic): clause2:crlf_header_injection_bypassed='Alice\\r\\nBcc: evil@example.com <alice@example.com>'; clause2:crlf_header_injection_bypassed='Alice\\nBcc: evil@example.com <alice@example.com>'",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H8",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H8_TYPEDDICT_INHERITED_CLOSED_BYPASS",
+        "WITNESS_H8_TYPEDDICT_INHERITED_CLOSED_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H8_TYPEDDICT_INHERITED_CLOSED_BYPASS', 'WITNESS_H8_TYPEDDICT_INHERITED_CLOSED_BYPASS']",
+      "stdout_tail": "WITNESS_H8_TYPEDDICT_INHERITED_CLOSED_BYPASS (1 clause(s) violated from pydantic): clause2:inherited_closed_typeddict_extra_bypassed",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M1",
+      "category": "mutant",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M1_FRACTION_EXPONENT_CAP_BYPASS_MUTANT",
+        "WITNESS_M1_FRACTION_EXPONENT_CAP_BYPASS_MUTANT"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M1_FRACTION_EXPONENT_CAP_BYPASS_MUTANT', 'WITNESS_M1_FRACTION_EXPONENT_CAP_BYPASS_MUTANT']",
+      "stdout_tail": "WITNESS_M1_FRACTION_EXPONENT_CAP_BYPASS_MUTANT (2 clause(s) violated from pydantic): clause2:fraction_exponent_cap_bypassed=1e4301; clause2:fraction_exponent_cap_bypassed=1e-4301",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M2",
+      "category": "mutant",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M2_TYPEDDICT_CONFIG_EXTRA_FORBID_MUTANT",
+        "WITNESS_M2_TYPEDDICT_CONFIG_EXTRA_FORBID_MUTANT"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M2_TYPEDDICT_CONFIG_EXTRA_FORBID_MUTANT', 'WITNESS_M2_TYPEDDICT_CONFIG_EXTRA_FORBID_MUTANT']",
+      "stdout_tail": "WITNESS_M2_TYPEDDICT_CONFIG_EXTRA_FORBID_MUTANT (1 clause(s) violated from pydantic): clause2:typeddict_config_extra_forbid_bypassed",
+      "stderr_tail": ""
+    }
+  ],
+  "generated_utc": "2026-12-25T23:58:44Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

@@ -1,0 +1,13 @@
+--- a/pydantic/v1/dataclasses.py
++++ b/pydantic/v1/dataclasses.py
+@@ -295,9 +295,7 @@
+ 
+         elif config.extra == Extra.allow:
+             for k, v in kwargs.items():
+-                # internal attributes are not valid extra fields, and should not be set from user input:
+-                if not k.startswith('__pydantic'):
+-                    self.__dict__.setdefault(k, v)
++                self.__dict__.setdefault(k, v)
+             init(self, *args, **{k: v for k, v in kwargs.items() if k in self.__dataclass_fields__})
+ 
+         else:

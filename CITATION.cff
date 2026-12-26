@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use PydanticCodeCert or its BugInjection disproof and origin-locked CPython parity suite, please cite it as below."
+type: software
+title: "PydanticCodeCert: Pure-Init Lean 4.37.0 & Native CPython Real-Code Formal Verification Suite for pydantic/pydantic (v2.14.4)"
+version: "1.0.0"
+date-released: "2026-12-25"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/inSeas0n/pydantic-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    affiliation: "Independent Researcher"
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "pydantic"
+  - "Python"
+  - "data validation"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and non-vacuity BugInjection disproof campaign targeting pydantic/pydantic tag v2.14.4 (commit
+  1642a816171707dd8c58da6fff8061a59348402c, MIT, paired with pydantic-core==2.50.5) across eight
+  live-verified historical Python security fixes (H1-H8: CVE-2026-133276, CVE-2026-133422,
+  CVE-2026-133421, CVE-2021-29510, PR #13972, PR #13850, PR #13897, PR #13967), two structural
+  mutants (M1-M2), and V2 pydantic-core invariants (CVE-2026-133426, CVE-2026-133429,
+  CVE-2026-133428, CVE-2026-133424, PR #14135, PR #14160). Consumes verbatim vendored
+  ConstellationCore v1.8.0 (DOI 10.5281/zenodo.25642332) across 8/13 pillars (BugCert, ByteSec,
+  CertComb, PairwiseWitness, Protocol, RatInterval, RatQ, WireJson), proving 144 audited
+  project-owned public theorems (133 zero-axiom [], 11 [propext], 0 Classical.choice,
+  0 Quot.sound), 94 Challenge.lean #guard_msgs axiom pins replayed across 5/5 independent Lean 4
+  kernels, 10/10 lowercase failing negative controls, 160/160 live origin-locked CPython parity
+  vectors (r = 1.0, max_abs_drift = 0.0), 10/10 isolated TempDir CVE-reintroduction kills
+  (live_repo_unchanged = true), and an Anti-Goodhart Dual-TCB Tier-1 specification boundary of
+  1.3711% (60 / 4,376 project-owned LOC; 0-LOC delta vs. rc; 0.6286% across 9,545 full-repo LOC
+  including 5,169 excluded vendored canon LOC). Independent personal research by Jordan D. Endres
+  with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by
+  Pydantic Services Inc., Samuel Colvin, the Pydantic Contributors, Google LLC, Google DeepMind,
+  Alphabet Inc., or Springer Nature / Nature Portfolio.

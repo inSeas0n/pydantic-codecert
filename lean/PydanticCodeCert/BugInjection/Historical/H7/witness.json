@@ -1,0 +1,15 @@
+{
+  "bug_id": "H7",
+  "category": "historical_cve",
+  "advisory_id": "PR-13897-NAMEEMAIL-CRLF",
+  "ghsa_id": null,
+  "fix_commit": "199b6ff8c138566999feccc20717ed73ac1a15db",
+  "target_files": [
+    "pydantic/networks.py"
+  ],
+  "patch": "patches/H7_revert.diff",
+  "patch_sha256": "1a0e6f474625225b45ac29e422775b2b117255ddc64a37e772484a5d3e452f09",
+  "witness_token": "WITNESS_H7_NAMEEMAIL_CRLF_INJECTION",
+  "lean_disproof_theorem": "PydanticCodeCert.BugInjection.Historical.H7.buggy_not_safe",
+  "description": "validate_email / NameEmail rejects CR (0x0D) and LF (0x0A) header-injection bytes (PR #13897)."
+}

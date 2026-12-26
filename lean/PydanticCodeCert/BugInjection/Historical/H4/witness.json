@@ -1,0 +1,15 @@
+{
+  "bug_id": "H4",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2021-29510",
+  "ghsa_id": "GHSA-5jqp-qgf6-3pvh",
+  "fix_commit": "a84cfacf9caf08bef8edca076c3325c3cf49475d",
+  "target_files": [
+    "pydantic/v1/datetime_parse.py"
+  ],
+  "patch": "patches/H4_revert.diff",
+  "patch_sha256": "92bfb29bff463c50e3f3bae5bfd08efbc167170e48ea1a850d17dc024c87ea36",
+  "witness_token": "WITNESS_H4_UNIX_TIMESTAMP_CLAMP_BYPASS",
+  "lean_disproof_theorem": "PydanticCodeCert.BugInjection.Historical.H4.buggy_not_safe",
+  "description": "from_unix_seconds clamps values beyond +/-MAX_NUMBER before millisecond division loop."
+}

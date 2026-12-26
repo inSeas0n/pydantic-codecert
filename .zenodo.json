@@ -1,0 +1,52 @@
+{
+  "title": "PydanticCodeCert: Pure-Init Lean 4.37.0 & Native CPython Real-Code Formal Verification Suite for pydantic/pydantic (v2.14.4)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) real-code formal verification and non-vacuity <code>BugInjection/</code> disproof suite targeting <code>pydantic/pydantic</code> pinned read-only at release tag <code>v2.14.4</code> (commit <code>1642a816171707dd8c58da6fff8061a59348402c</code>, <code>MIT</code>, paired with <code>pydantic-core==2.50.5</code>). Consuming verbatim vendored <code>ConstellationCore v1.8.0</code> (DOI <code>10.5281/zenodo.25642332</code>) across 8/13 pillars (<code>BugCert</code>, <code>ByteSec</code>, <code>CertComb</code>, <code>PairwiseWitness</code>, <code>Protocol</code>, <code>RatInterval</code>, <code>RatQ</code>, <code>WireJson</code>), <code>PydanticCodeCert</code> formalizes eight live-verified historical Python fixes (<code>H1</code>–<code>H8</code>), two structural mutants (<code>M1</code>–<code>M2</code>), and V2 <code>pydantic-core</code> invariants across Numeric/Fraction/Decimal/ByteSize Bounds, Extra-Field &amp; Alias Isolation, Linear Complexity Bounds, Temporal &amp; Wire Sanitization, and Compositional Safety.</p><p>Across 47 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (46 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 104/104 Lake jobs), the campaign establishes <strong>144</strong> audited project-owned public theorems (<strong>133</strong> zero-axiom <code>[]</code>, <strong>11</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>), <strong>94</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), <strong>10/10</strong> lowercase failing negative controls under <code>lean/neg/</code>, <strong>160/160</strong> live origin-locked CPython parity vectors (<code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, <code>max_abs_drift = 0.0</code>), and <strong>10/10</strong> isolated <code>TemporaryDirectory()</code> CVE-reintroduction kills (<code>live_repo_unchanged = true</code>). Anti-Goodhart Dual-TCB accounting places Tier-1 security specifications at <strong>1.3711%</strong> (60 / 4,376 project-owned code LOC; exact 0-LOC delta vs. <code>rc trust-audit boundary</code>; 9,545 full-repo LOC including 5,169 excluded vendored canon LOC, 0.6286%).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh); all Z3 pre-locks, Lean proofs, disproofs, negative controls, live CPython parity checks, isolated CVE-reintroduction runs, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, or sponsored by Pydantic Services Inc., Samuel Colvin, the Pydantic Contributors, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "pydantic",
+    "Python",
+    "data validation",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25642332",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25482278",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25501956",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/pydantic/pydantic",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

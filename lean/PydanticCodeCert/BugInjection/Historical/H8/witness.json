@@ -1,0 +1,15 @@
+{
+  "bug_id": "H8",
+  "category": "historical_cve",
+  "advisory_id": "PR-13967-TYPEDDICT-CLOSED-MRO",
+  "ghsa_id": null,
+  "fix_commit": "68a839f0712c367f17be497b6850ebcb6825d76c",
+  "target_files": [
+    "pydantic/_internal/_generate_schema.py"
+  ],
+  "patch": "patches/H8_revert.diff",
+  "patch_sha256": "b66c7221e5b2907fce0793808a15558a2eff397f4dc3348a5178359bdfc1d456",
+  "witness_token": "WITNESS_H8_TYPEDDICT_INHERITED_CLOSED_BYPASS",
+  "lean_disproof_theorem": "PydanticCodeCert.BugInjection.Historical.H8.buggy_not_safe",
+  "description": "_get_typed_dict_extra_items traverses MRO so subclasses inherit closed=True (PR #13967)."
+}

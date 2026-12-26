@@ -1,0 +1,15 @@
+{
+  "bug_id": "M2",
+  "category": "mutant",
+  "advisory_id": "MUTANT-M2-TYPEDDICT-CONFIG-FORBID",
+  "ghsa_id": null,
+  "fix_commit": "68a839f0712c367f17be497b6850ebcb6825d76c",
+  "target_files": [
+    "pydantic/_internal/_generate_schema.py"
+  ],
+  "patch": "patches/M2_revert.diff",
+  "patch_sha256": "6d11a1b82e4f70060611a05368adf94f925e33699f477eba04d497e8246c745a",
+  "witness_token": "WITNESS_M2_TYPEDDICT_CONFIG_EXTRA_FORBID_MUTANT",
+  "lean_disproof_theorem": "PydanticCodeCert.BugInjection.Mutants.M2.buggy_not_safe",
+  "description": "Mutant dropping extra_behavior = config_extra breaks TypedDict ConfigDict(extra='forbid')."
+}

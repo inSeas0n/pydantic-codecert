@@ -1,0 +1,29 @@
+[project]
+name = "pydantic-codecert"
+version = "1.0.0"
+description = "Pure-Init Lean 4.37.0 & Native CPython Real-Code Formal Verification Suite for pydantic/pydantic (v2.14.4)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+exclude = ["third_party", ".pytest_cache", ".ruff_cache", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ty.src]
+exclude = ["third_party", ".pytest_cache", ".ruff_cache", ".venv"]
+
+[tool.ty.environment]
+extra-paths = ["third_party/pydantic"]

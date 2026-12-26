@@ -1,0 +1,41 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "PydanticCodeCert: Pure-Init Lean 4.37.0 & Native CPython Real-Code Formal Verification Suite for pydantic/pydantic (v2.14.4)",
+  "version": "1.0.0",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/pydantic-codecert",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "Python"
+  ],
+  "runtimePlatform": "Lean 4.37.0 (Pure Init) + Native CPython (origin-locked live pydantic==2.14.4 + pydantic-core==2.50.5 harness)",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "keywords": [
+    "pydantic",
+    "Python",
+    "data validation",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry) real-code formal verification and Native CPython BugInjection suite for pydantic/pydantic tag v2.14.4 (commit 1642a816171707dd8c58da6fff8061a59348402c, MIT) consuming ConstellationCore v1.8.0 (DOI 10.5281/zenodo.25642332; 8/13 pillars: BugCert, ByteSec, CertComb, PairwiseWitness, Protocol, RatInterval, RatQ, WireJson): 144 audited project-owned public theorems (133 zero-axiom, 11 [propext]), 94 Challenge.lean axiom pins (5/5 Palomar kernels), 160/160 live origin-locked CPython parity vectors (r = 1.0, max_abs_drift = 0.0), 10/10 isolated TempDir CVE-reintro kills (8 historical H1-H8 + 2 mutants M1-M2), 10/10 lowercase neg/ rejections, and 1.3711% Tier-1 Dual-TCB (60 / 4,376 project LOC; 9,545 full-repo LOC, 0.6286%, 0-LOC delta vs. rc). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by Pydantic Services Inc., Samuel Colvin, the Pydantic Contributors, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio."
+}

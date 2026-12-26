@@ -1,0 +1,11 @@
+--- a/pydantic/_internal/_generate_schema.py
++++ b/pydantic/_internal/_generate_schema.py
+@@ -436,7 +436,7 @@
+         Decimal: _copy_schema_handler(core_schema.decimal_schema()),
+         UUID: _copy_schema_handler(core_schema.uuid_schema()),
+         Url: _copy_schema_handler(core_schema.url_schema()),
+-        Fraction: _copy_schema_handler(core_schema.fraction_schema()),
++        Fraction: _copy_schema_handler(core_schema.no_info_plain_validator_function(Fraction)),
+         MultiHostUrl: _copy_schema_handler(core_schema.multi_host_url_schema()),
+         None: _copy_schema_handler(_NONE_SCHEMA),
+         NoneType: _copy_schema_handler(_NONE_SCHEMA),

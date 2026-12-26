@@ -1,0 +1,15 @@
+{
+  "bug_id": "H2",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-133422",
+  "ghsa_id": "GHSA-49g6-96jj-f7r9",
+  "fix_commit": "6ec75e57f277a820ec583e601167f25fe8dc7c87",
+  "target_files": [
+    "pydantic/v1/types.py"
+  ],
+  "patch": "patches/H2_revert.diff",
+  "patch_sha256": "35b15e0e936a7fb27c8325d4f9a13267d6e80e24cdc3bd806b5a5e19bb58002d",
+  "witness_token": "WITNESS_H2_UNIQUE_ITEMS_QUADRATIC_REGRESSION",
+  "lean_disproof_theorem": "PydanticCodeCert.BugInjection.Historical.H2.buggy_not_safe",
+  "description": "ConstrainedList.unique_items_validator uses O(n) set check on builtin scalars (PR #14101)."
+}

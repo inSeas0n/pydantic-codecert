@@ -1,0 +1,79 @@
+{
+  "schema_version": "codecert-bench-seeds-v1.3",
+  "harbor_schema_version": "1.3",
+  "repo": "pydantic-codecert",
+  "upstream_repo": "https://github.com/pydantic/pydantic",
+  "upstream_tag": "v2.14.4",
+  "upstream_commit": "1642a816171707dd8c58da6fff8061a59348402c",
+  "holdout_only": true,
+  "core_overlap_count": 0,
+  "hf_export_overlap_count": 0,
+  "total_seeds": 4,
+  "seeds": [
+    {
+      "seed_id": "seed-py-r1-decimal-json-schema-leak",
+      "role": "R1",
+      "harbor_schema_version": "1.3",
+      "ghsa_id": null,
+      "cve_id": null,
+      "fix_commit": "9fcca16fa794f136b4f1153243c5a7fbe02277e4",
+      "target_files": [
+        "pydantic/json_schema.py"
+      ],
+      "symbols": [
+        "GenerateJsonSchema",
+        "decimal_schema",
+        "get_decimal_pattern"
+      ],
+      "description": "R1 JSON Schema Isolation: Verify GenerateJsonSchema.decimal_schema emits numeric validation constraints (ge/le/gt/lt/multiple_of) strictly in validation mode and never leaks them into serialization JSON schemas (PR #14254)."
+    },
+    {
+      "seed_id": "seed-py-r2-signature-alias-extra-kwarg",
+      "role": "R2",
+      "harbor_schema_version": "1.3",
+      "ghsa_id": null,
+      "cve_id": null,
+      "fix_commit": "fe5b5ce5581f10626a16dc7ff4159cf3cb6ddbec",
+      "target_files": [
+        "pydantic/_internal/_signature.py"
+      ],
+      "symbols": [
+        "_generate_signature_parameters",
+        "_field_name_for_signature"
+      ],
+      "description": "R2 Signature Disambiguation: Verify _generate_signature_parameters avoids var_kw collision against both field names and aliased parameter names in merged_params (PR #14255)."
+    },
+    {
+      "seed_id": "seed-py-r3-zoneinfo-oserror-guard",
+      "role": "R3",
+      "harbor_schema_version": "1.3",
+      "ghsa_id": null,
+      "cve_id": null,
+      "fix_commit": "e5b02608847e59c4cdbeb6355d49374a800a9c91",
+      "target_files": [
+        "pydantic/_internal/_validators.py"
+      ],
+      "symbols": [
+        "validate_str_is_valid_iana_tz"
+      ],
+      "description": "R3 Wire/OS Boundary Guard: Verify validate_str_is_valid_iana_tz catches OSError alongside ZoneInfoNotFoundError, ValueError, and TypeError so malformed IANA keys emit zoneinfo_str rather than crashing (PR #13912)."
+    },
+    {
+      "seed_id": "seed-py-r4-secret-constant-time-eq",
+      "role": "R4",
+      "harbor_schema_version": "1.3",
+      "ghsa_id": null,
+      "cve_id": null,
+      "fix_commit": "1642a816171707dd8c58da6fff8061a59348402c",
+      "target_files": [
+        "pydantic/types.py"
+      ],
+      "symbols": [
+        "SecretStr",
+        "SecretBytes",
+        "_secret_display"
+      ],
+      "description": "R4 Constant-Time Secret Equality & Redaction: Verify SecretStr.__eq__ and SecretBytes.__eq__ compare via secrets.compare_digest and redact non-empty values to '**********' in repr/serialization."
+    }
+  ]
+}

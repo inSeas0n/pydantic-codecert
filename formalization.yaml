@@ -1,0 +1,421 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "PydanticCodeCert: Pure-Init Lean 4.37.0 & Native CPython Real-Code Formal Verification Suite for pydantic/pydantic (v2.14.4)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal
+    verification and non-vacuity BugInjection disproof suite targeting `pydantic/pydantic` pinned
+    read-only at release tag `v2.14.4` (commit `1642a816171707dd8c58da6fff8061a59348402c`, `MIT`,
+    paired with `pydantic-core==2.50.5`). Consumes verbatim vendored `ConstellationCore v1.8.0`
+    (DOI `10.5281/zenodo.25642332`) across 8/13 pillars (`BugCert`, `ByteSec`, `CertComb`,
+    `PairwiseWitness`, `Protocol`, `RatInterval`, `RatQ`, `WireJson`) to formalize eight
+    live-verified historical Python fixes (`H1`-`H8`), two structural mutants (`M1`-`M2`), and
+    V2 `pydantic-core` invariants across five pillars (`P1`-`P5`). Across 47 positive Pure-Init
+    Lean modules under `lean/` (`lake_dir = "lean"`, 46 project-owned + 1 verbatim vendored
+    `ConstellationCoreSingle.lean`, 104/104 Lake jobs), proves 144 audited project-owned public
+    theorems (133 zero-axiom `[]`, 11 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`), pins 94
+    headline theorems in `lean/Challenge.lean`, refutes 10/10 lowercase failing negative controls
+    (`lean/neg/neg_*.lean`), verifies 160/160 Lean-emitted unique golden vectors bit-for-bit
+    against live `v2.14.4` via an origin-locked Native CPython harness (`agreement_rate = 1.0`,
+    `pearson_r = 1.0`, `max_abs_drift = 0.0`), catches 10/10 bug/mutant reversions in isolated
+    `TemporaryDirectory()` runs (`live_repo_unchanged = true`), and enforces an Anti-Goodhart
+    Dual-TCB Tier-1 boundary of 1.3711% (60 / 4,376 project-owned LOC excluding 5,169 LOC vendored
+    canon; 0-LOC delta vs. `rc`; 9,545 full-repo LOC, 0.6286%). Independently replayed across 5/5
+    Lean 4 kernels (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68N15"
+    - "68M25"
+
+sources:
+  - title: "pydantic/pydantic: Data validation using Python type hints (tag v2.14.4, commit 1642a816171707dd8c58da6fff8061a59348402c)"
+    authors:
+      - "Samuel Colvin"
+      - "Victorien Plot"
+      - "David Hewitt"
+      - "The Pydantic Contributors"
+    id: "https://github.com/pydantic/pydantic/tree/v2.14.4"
+    type: "software"
+    location: "pydantic/v1/{dataclasses,types,datetime_parse}.py, pydantic/_internal/{_validators,_known_annotated_metadata,_generate_schema,_signature}.py, pydantic/{types,networks,json_schema,main}.py, pydantic-core/src/{validators,serializers,url}/*"
+    relationship: "formalizes"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream release tag v2.14.4 (20 LF-canonical SHA-256-locked files in artifacts/upstream_pin.json, paired with pydantic-core==2.50.5). Achieves 160/160 live origin-locked CPython parity with CLEAR_PUBLIC_PATCHED_UPSTREAM."
+  - title: "ConstellationCore v1.8.0: Shared Pure-Init Lean 4 Verification Canon (BugCert, ByteSec, CertComb, PairwiseWitness, Protocol, RatInterval, RatQ, WireJson)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25642332"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (285,720 B, 6,392 raw lines / 5,169 stripped code LOC, LF SHA-256 6c03d106dc17f9a59e4173aea73acaeedc53fd0a3c4b6d0042de9156b7b7d0b9), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25642332"
+    relationship: "builds-on"
+    note: >-
+      Consumes ConstellationCore v1.8.0 across 8/13 pillars (BugCert, ByteSec, CertComb,
+      PairwiseWitness, Protocol, RatInterval, RatQ, WireJson) with 0 duplicate definitions.
+  - id: "https://doi.org/10.5281/zenodo.25482278"
+    relationship: "other"
+    note: >-
+      Companion Python HTTP transport real-code formal verification campaign (Urllib3CodeCert)
+      in the @inSeas0n Research Constellation.
+  - id: "https://doi.org/10.5281/zenodo.25501956"
+    relationship: "other"
+    note: >-
+      Companion async Python HTTP/WebSocket real-code formal verification campaign (AiohttpCodeCert)
+      in the @inSeas0n Research Constellation.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Methodological reference for the BugInjection non-vacuity and comparator verification
+      pattern. Independent personal research; not affiliated with Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Z3 SMT pre-lock (12/12 UNSAT + 11/11 SAT), Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`),
+        `#guard_msgs` exact axiom pinning, 10/10 lowercase failing negative controls (`lean/neg/neg_*.lean`),
+        executable Lean-to-CPython golden-vector parity (160 unique vectors via origin-locked CPython harness),
+        10/10 `BugInjection/` machine-checked disproofs, isolated TempDir CVE-reintro runner
+        (`python/`, `patches/`, `scripts/run_py_witness.py`, `scripts/trust_audit.py`), and
+        `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Z3 + Lean 4.37.0 + Native CPython verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh); all Z3 pre-locks, Lean 4.37.0 proofs, BugInjection disproofs, negative controls, live
+    CPython parity checks, isolated CVE-reintroduction runs, and 5-kernel replays (`con-leche`,
+    `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) were independently
+    machine-checked. Independent personal research by Jordan D. Endres; not affiliated with,
+    endorsed by, or sponsored by Pydantic Services Inc., Samuel Colvin, the Pydantic Contributors,
+    Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 47 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 46
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 104/104 Lake jobs,
+    0 `sorry`, 0 Mathlib), 10 lowercase failing negative controls (`lean/neg/neg_*.lean`), 10
+    surgical CVE/mutant-reintroduction unified Python diffs (`patches/{H1..H8,M1,M2}_revert.diff`),
+    and an origin-locked Native CPython parity & witness harness (`python/`).
+    `lean/VerifyAxioms.lean` audits all 144 project-owned public theorems (133 zero-axiom `[]`,
+    11 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`). `lean/Challenge.lean` axiom-pins 94
+    headline theorems (`83 []`, `11 [propext]`, 0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`,
+    0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python -B scripts/verify_all.py --strict --skip-lean-build"
+  main_results:
+    - declaration: "PydanticCodeCert.BugInjection.all_ten_reversions_disproved"
+      file: "lean/PydanticCodeCert/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.BugInjection.Historical.H1.buggy_not_safe"
+      file: "lean/PydanticCodeCert/BugInjection/Historical/H1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.BugInjection.Historical.H1.buggy_obs_not_safe"
+      file: "lean/PydanticCodeCert/BugInjection/Historical/H1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.BugInjection.Historical.H2.buggy_not_safe"
+      file: "lean/PydanticCodeCert/BugInjection/Historical/H2/Disproof.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.BugInjection.Historical.H3.buggy_not_safe"
+      file: "lean/PydanticCodeCert/BugInjection/Historical/H3/Disproof.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.BugInjection.Historical.H4.buggy_not_safe"
+      file: "lean/PydanticCodeCert/BugInjection/Historical/H4/Disproof.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.BugInjection.Historical.H4.buggy_obs_not_safe"
+      file: "lean/PydanticCodeCert/BugInjection/Historical/H4/Disproof.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.BugInjection.Historical.H5.buggy_not_safe"
+      file: "lean/PydanticCodeCert/BugInjection/Historical/H5/Disproof.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.BugInjection.Historical.H6.buggy_not_safe"
+      file: "lean/PydanticCodeCert/BugInjection/Historical/H6/Disproof.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.BugInjection.Historical.H7.buggy_not_safe"
+      file: "lean/PydanticCodeCert/BugInjection/Historical/H7/Disproof.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.BugInjection.Historical.H8.buggy_not_safe"
+      file: "lean/PydanticCodeCert/BugInjection/Historical/H8/Disproof.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.BugInjection.Mutants.M1.buggy_not_safe"
+      file: "lean/PydanticCodeCert/BugInjection/Mutants/M1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.BugInjection.Mutants.M2.buggy_not_safe"
+      file: "lean/PydanticCodeCert/BugInjection/Mutants/M2/Disproof.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.Compositional.pd_four_pillar_crown"
+      file: "lean/PydanticCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.Compositional.pd_dual_tcb_dominance"
+      file: "lean/PydanticCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.Compositional.pd_anti_goodhart_gaming_refuted"
+      file: "lean/PydanticCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.Compositional.pd_pairwise_witness_slots_disjoint"
+      file: "lean/PydanticCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.Compositional.pd_batch_pillar_flags_all_ok"
+      file: "lean/PydanticCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.Compositional.pd_parity_rows_exact_agreement"
+      file: "lean/PydanticCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.Compositional.pd_parity_count_eq_length"
+      file: "lean/PydanticCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.Compositional.pd_all_bug_slots_verified"
+      file: "lean/PydanticCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.Compositional.pd_fraction_cap_interval_margin"
+      file: "lean/PydanticCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.Compositional.pd_sublinear_amortized_verified"
+      file: "lean/PydanticCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.Compositional.pd_operational_systems_safe"
+      file: "lean/PydanticCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.h1_pydantic_prefix_detected"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.h1_initialised_is_reserved"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.h1_validate_values_is_reserved"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.h1_user_extra_not_reserved"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.h1_dataclass_clean_satisfies_spec"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.h1_clean_allows_benign_extra"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.h1_clean_obs_safe"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.h8_typeddict_clean_satisfies_spec"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.h8_inherited_closed_rejects_extra"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.h8_inherited_closed_accepts_clean"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.m2_config_forbid_rejects_extra"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.cve133424_aliased_field_not_overwritten"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.c2_model_extra_clean_satisfies_spec"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.pr14135_non_str_extra_rejected_allow_forbid"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.cve133429_json_python_extra_parity"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P2.cve133429_json_unused_alias_forbid_rejected"
+      file: "lean/PydanticCodeCert/Proofs/ExtraFieldIsolation.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.h2_all_distinct_sound"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.h2_all_distinct_complete"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.h2_unique_items_clean_satisfies_spec"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.h2_clean_preserves_duplicate_semantics"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.h2_clean_scalar_zero_slices"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.h2_clean_scalar_linear_steps"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.h2_concrete_accept_and_reject"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.h2_quadratic_separation_256"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.pr14160_seq_filter_linear_bound"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.pr14160_satisfies_c2_linear"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.pr14160_quadratic_gap_2000"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.pr14160_amortized_sublinear"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.cve133428_multihost_single_prefix_check"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.cve133428_multihost_rejects_empty_hosts"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.cve133428_multihost_quadratic_gap_200"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P3.cve133428_batch_prefix_checks_sound"
+      file: "lean/PydanticCodeCert/Proofs/LinearComplexityBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.c1_fraction_clean_satisfies_spec"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.c1_fraction_4300_accepted"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.c1_fraction_neg_4300_accepted"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.c1_fraction_4301_rejected"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.c1_fraction_neg_4301_rejected"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.c1_fraction_invalid_syntax_rejected"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.c1_fraction_plain_accepted"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.c1_fraction_pos_exp_in_interval"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.c1_fraction_interval_check_sound"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.c1_fraction_interval_neg_4300_contained"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.c1_exp_slice_in_bounds"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.h5_decimal_clean_satisfies_spec"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.h5_decimal_1234_5_rejected"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.h5_decimal_123_45_accepted"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.h5_decimal_trailing_zeros_accepted"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.h5_decimal_excess_places_rejected"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.h6_bytesize_clean_satisfies_spec"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.h6_bytesize_overflow_structured"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.h6_bytesize_benign_accepted"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P1.h6_bytesize_direct_int_accepted"
+      file: "lean/PydanticCodeCert/Proofs/NumericFractionBounds.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h3_duration_clean_satisfies_spec"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h3_non_dot_byte_rejected"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h3_dot_accepted_comma_rejected"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h4_bounded_div_iters_le_max"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h4_unix_clean_satisfies_spec"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h4_infinity_clamps_immediately"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h4_oversized_finite_clamps"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h4_benign_unix_seconds"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h4_unix_interval_encloses_bounds"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h4_clean_obs_safe"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h7_nameemail_clean_satisfies_spec"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h7_crlf_payload_rejected"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h7_clean_rejects_header_injection"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Proofs.P4.h7_clean_accepts_benign_email"
+      file: "lean/PydanticCodeCert/Proofs/TemporalWireSanitization.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Spec.VectorSchema.vector_bool_encoding_canonical"
+      file: "lean/PydanticCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Spec.VectorSchema.schemaTagDigest_length"
+      file: "lean/PydanticCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Spec.VectorSchema.schemaTagDigest_lower_hex"
+      file: "lean/PydanticCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "PydanticCodeCert.Spec.VectorSchema.wirejson_sha256_nist_anchored"
+      file: "lean/PydanticCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0

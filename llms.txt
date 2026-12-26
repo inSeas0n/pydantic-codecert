@@ -1,0 +1,17 @@
+# PydanticCodeCert — Pure-Init Lean 4.37.0 & Native CPython Verification of pydantic/pydantic (v2.14.4)
+> Real-code formal verification and 10/10 BugInjection campaign targeting pydantic/pydantic v2.14.4 (commit 1642a816171707dd8c58da6fff8061a59348402c, MIT, pydantic-core==2.50.5), consuming ConstellationCore v1.8.0 (10.5281/zenodo.25642332; 8/13 pillars: BugCert, ByteSec, CertComb, PairwiseWitness, Protocol, RatInterval, RatQ, WireJson).
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Not affiliated with Pydantic Services Inc., Samuel Colvin, Google/DeepMind/Alphabet, or Springer Nature.
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 47 positive modules (46 project + 1 vendored `ConstellationCoreSingle.lean` v1.8.0, 104/104 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 144 project public theorems (133 `[]`, 11 `[propext]`, 0 Classical.choice, 0 Quot.sound); Z3 pre-lock 12/12 UNSAT + 11/11 SAT
+- Palomar `lean/Challenge.lean`: 94 `#guard_msgs` pins (83 `[]`, 11 `[propext]`); 5/5 kernels `KERNEL_PARANOID` (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`)
+- Origin-locked CPython parity (`ruff` & `ty` 0 diagnostics): 160/160 unique vectors (80 accept / 80 reject, `r = 1.0`, `max_abs_drift = 0.0`, `CLEAR_PUBLIC_PATCHED_UPSTREAM`)
+- `BugInjection/` & TempDir CVE-reintro: 10/10 disproved (`H1`-`H8` + `M1`-`M2`, `0 sorry`) & 10/10 `PASS_BUG_CAUGHT` (`live_repo_unchanged = true`, 5/5 scrubber self-tests)
+- Anti-Goodhart Dual TCB (56 files): Tier-1 60 LOC (`1.3711% <= 5.00%` of 4,376 project LOC; `0`-LOC delta vs. `rc`) + Tier-2 503 + Proofs 2,031 + Host 1,782 = 4,376; + 5,169 vendor excl. = 9,545 full (`0.6286%`)
+- Controls & exports: 10/10 lowercase `lean/neg/neg_*.lean` fail (`rc = 1`); 14/14 `trust_audit` self-tests; 20 pinned files; 10 HF rows + 4 disjoint Harbor 1.3 seeds (`R1`-`R4`, 0 overlap)
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/PydanticCodeCert/Spec/SecuritySpec.lean`: Palomar pins (94) & 60-LOC Tier-1 spec
+- `docs/REPORT.md` & `docs/TRUSTED_BASE.md`: Technical report & Anti-Goodhart Dual-TCB / `rc` reconciliation
+- `scripts/verify_all.py`, `comparator.json`, `formalization.yaml`, `SECURITY.md`: Deterministic `--strict` verifier, Palomar v0.4 metadata & disclosure policy

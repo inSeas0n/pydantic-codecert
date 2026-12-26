@@ -1,0 +1,219 @@
+{
+  "schema_version": "rc-cve-reintro-spec-v1",
+  "repo": "pydantic-codecert",
+  "upstream_repo": "https://github.com/pydantic/pydantic",
+  "upstream_tag": "v2.14.4",
+  "upstream_commit": "1642a816171707dd8c58da6fff8061a59348402c",
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".pytest_cache",
+    ".ruff_cache",
+    "__pycache__",
+    "third_party/pydantic/.git",
+    "third_party/pydantic/docs",
+    "third_party/pydantic/tests"
+  ],
+  "cases": [
+    {
+      "case_id": "H1",
+      "advisory_id": "CVE-2026-133276",
+      "category": "historical_cve",
+      "patch": "patches/H1_revert.diff",
+      "patch_sha256": "546fcd580274835c1e06ee560f06be61b345e3a293d4ffcf5ae5dc7a4d926192",
+      "patch_cwd": "third_party/pydantic",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_py_witness.py",
+        "--case",
+        "H1"
+      ],
+      "expected_witness_token": "WITNESS_H1_V1_DATACLASS_PYDANTIC_ATTR_OVERWRITE",
+      "expected_tokens": [
+        "WITNESS_H1_V1_DATACLASS_PYDANTIC_ATTR_OVERWRITE"
+      ]
+    },
+    {
+      "case_id": "H2",
+      "advisory_id": "CVE-2026-133422",
+      "category": "historical_cve",
+      "patch": "patches/H2_revert.diff",
+      "patch_sha256": "35b15e0e936a7fb27c8325d4f9a13267d6e80e24cdc3bd806b5a5e19bb58002d",
+      "patch_cwd": "third_party/pydantic",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_py_witness.py",
+        "--case",
+        "H2"
+      ],
+      "expected_witness_token": "WITNESS_H2_UNIQUE_ITEMS_QUADRATIC_REGRESSION",
+      "expected_tokens": [
+        "WITNESS_H2_UNIQUE_ITEMS_QUADRATIC_REGRESSION"
+      ]
+    },
+    {
+      "case_id": "H3",
+      "advisory_id": "CVE-2026-133421",
+      "category": "historical_cve",
+      "patch": "patches/H3_revert.diff",
+      "patch_sha256": "2c4ebcfa8c029fff119f5f08a3d8fb1c2856db436b64a9ac53f2af00bfd6f200",
+      "patch_cwd": "third_party/pydantic",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_py_witness.py",
+        "--case",
+        "H3"
+      ],
+      "expected_witness_token": "WITNESS_H3_ISO8601_DURATION_NON_DOT_SEPARATOR",
+      "expected_tokens": [
+        "WITNESS_H3_ISO8601_DURATION_NON_DOT_SEPARATOR"
+      ]
+    },
+    {
+      "case_id": "H4",
+      "advisory_id": "CVE-2021-29510",
+      "category": "historical_cve",
+      "patch": "patches/H4_revert.diff",
+      "patch_sha256": "92bfb29bff463c50e3f3bae5bfd08efbc167170e48ea1a850d17dc024c87ea36",
+      "patch_cwd": "third_party/pydantic",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_py_witness.py",
+        "--case",
+        "H4"
+      ],
+      "expected_witness_token": "WITNESS_H4_UNIX_TIMESTAMP_CLAMP_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H4_UNIX_TIMESTAMP_CLAMP_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H5",
+      "advisory_id": "PR-13972-DECIMAL-WHOLE-DIGITS",
+      "category": "historical_cve",
+      "patch": "patches/H5_revert.diff",
+      "patch_sha256": "316eecd7b7415ed0f7546575ec6f3a16112d39883d00b9450e1c958f17d1edb0",
+      "patch_cwd": "third_party/pydantic",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_py_witness.py",
+        "--case",
+        "H5"
+      ],
+      "expected_witness_token": "WITNESS_H5_DECIMAL_WHOLE_DIGITS_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H5_DECIMAL_WHOLE_DIGITS_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H6",
+      "advisory_id": "PR-13850-BYTESIZE-OVERFLOW",
+      "category": "historical_cve",
+      "patch": "patches/H6_revert.diff",
+      "patch_sha256": "1380fdba0d01bafe4ac1f017152e7aac2700cceb61e4af823f93e01b0232b547",
+      "patch_cwd": "third_party/pydantic",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_py_witness.py",
+        "--case",
+        "H6"
+      ],
+      "expected_witness_token": "WITNESS_H6_BYTESIZE_OVERFLOW_CRASH",
+      "expected_tokens": [
+        "WITNESS_H6_BYTESIZE_OVERFLOW_CRASH"
+      ]
+    },
+    {
+      "case_id": "H7",
+      "advisory_id": "PR-13897-NAMEEMAIL-CRLF",
+      "category": "historical_cve",
+      "patch": "patches/H7_revert.diff",
+      "patch_sha256": "1a0e6f474625225b45ac29e422775b2b117255ddc64a37e772484a5d3e452f09",
+      "patch_cwd": "third_party/pydantic",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_py_witness.py",
+        "--case",
+        "H7"
+      ],
+      "expected_witness_token": "WITNESS_H7_NAMEEMAIL_CRLF_INJECTION",
+      "expected_tokens": [
+        "WITNESS_H7_NAMEEMAIL_CRLF_INJECTION"
+      ]
+    },
+    {
+      "case_id": "H8",
+      "advisory_id": "PR-13967-TYPEDDICT-CLOSED-MRO",
+      "category": "historical_cve",
+      "patch": "patches/H8_revert.diff",
+      "patch_sha256": "b66c7221e5b2907fce0793808a15558a2eff397f4dc3348a5178359bdfc1d456",
+      "patch_cwd": "third_party/pydantic",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_py_witness.py",
+        "--case",
+        "H8"
+      ],
+      "expected_witness_token": "WITNESS_H8_TYPEDDICT_INHERITED_CLOSED_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H8_TYPEDDICT_INHERITED_CLOSED_BYPASS"
+      ]
+    },
+    {
+      "case_id": "M1",
+      "advisory_id": "MUTANT-M1-FRACTION-EXPONENT-CAP",
+      "category": "mutant",
+      "patch": "patches/M1_revert.diff",
+      "patch_sha256": "3f80365cf146b150bd270de42fd5787dbacfd451c5034992fcffe5340f6d5132",
+      "patch_cwd": "third_party/pydantic",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_py_witness.py",
+        "--case",
+        "M1"
+      ],
+      "expected_witness_token": "WITNESS_M1_FRACTION_EXPONENT_CAP_BYPASS_MUTANT",
+      "expected_tokens": [
+        "WITNESS_M1_FRACTION_EXPONENT_CAP_BYPASS_MUTANT"
+      ]
+    },
+    {
+      "case_id": "M2",
+      "advisory_id": "MUTANT-M2-TYPEDDICT-CONFIG-FORBID",
+      "category": "mutant",
+      "patch": "patches/M2_revert.diff",
+      "patch_sha256": "6d11a1b82e4f70060611a05368adf94f925e33699f477eba04d497e8246c745a",
+      "patch_cwd": "third_party/pydantic",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_py_witness.py",
+        "--case",
+        "M2"
+      ],
+      "expected_witness_token": "WITNESS_M2_TYPEDDICT_CONFIG_EXTRA_FORBID_MUTANT",
+      "expected_tokens": [
+        "WITNESS_M2_TYPEDDICT_CONFIG_EXTRA_FORBID_MUTANT"
+      ]
+    }
+  ]
+}
